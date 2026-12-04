@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St. Nicholas & the Ocean Rescue</title>
+<style>
+  :root{--red:#c62828;--green:#2e7d32;--blue:#1565c0;--gold:#f9a825;--bg:#fff8ef;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Verdana,"Trebuchet MS",Arial,sans-serif;background:linear-gradient(180deg,#0d3b66 0%,#1b6ca8 55%,#bde0fe 100%);min-height:100vh;color:#222;letter-spacing:.02em}
+  .wrap{max-width:900px;margin:0 auto;padding:16px}
+  .card{background:var(--bg);border-radius:24px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.25);margin-top:14px}
+  h1{color:#fff;text-align:center;margin:10px 0 0;font-size:2rem;text-shadow:0 3px 6px rgba(0,0,0,.4)}
+  h2{margin:0 0 12px;color:var(--red);font-size:1.6rem;text-align:center}
+  .sub{color:#e3f2fd;text-align:center;margin:4px 0 0}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:16px;font-size:1.2rem;padding:12px 20px;transition:transform .1s}
+  button:active{transform:scale(.96)}
+  .btn{background:var(--red);color:#fff;font-weight:bold}
+  .btn.green{background:var(--green)} .btn.blue{background:var(--blue)} .btn.grey{background:#78909c}
+  .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0}
+  .bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#fff;font-weight:bold;font-size:1.15rem;margin-top:10px}
+  .gifts span{font-size:2rem;margin:0 2px;display:inline-block;transition:transform .4s}
+  .gifts span.open{animation:pop .6s}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.6) rotate(10deg)}100%{transform:scale(1)}}
+  .prompt{font-size:1.7rem;text-align:center;margin:8px 0 4px;font-weight:bold}
+  .hint{text-align:center;color:#555;font-size:1rem;margin-bottom:8px}
+  .speak{background:#fff3c4;color:#333;font-size:1rem;padding:8px 14px}
+  .pics{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:560px;margin:10px auto}
+  .pic{background:#fff;border:4px solid #ffe082;border-radius:20px;font-size:4.5rem;padding:14px;min-height:130px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+  .pic small{font-size:1rem;color:#666;margin-top:4px}
+  .pic.ok{border-color:var(--green);background:#e8f5e9}.pic.bad{border-color:var(--red);background:#ffebee}
+  .big{font-size:6rem;text-align:center;line-height:1.1;margin:6px 0}
+  .answers button{background:#fff;border:3px solid var(--blue);color:var(--blue);font-weight:bold;min-width:200px}
+  .answers button.ok{background:var(--green);border-color:var(--green);color:#fff}
+  .answers button.bad{background:var(--red);border-color:var(--red);color:#fff}
+  .slot{min-height:70px;border:3px dashed #90a4ae;border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:#fff;margin:10px 0}
+  .word{background:#fff;border:3px solid #333;font-weight:bold;font-size:1.4rem;padding:10px 16px}
+  .w-this{border-color:var(--blue);color:var(--blue)} .w-verb{border-color:var(--red);color:var(--red)} .w-rest{border-color:var(--green);color:var(--green)}
+  .feedback{text-align:center;font-size:1.4rem;font-weight:bold;min-height:1.8em;margin-top:6px}
+  .feedback.ok{color:var(--green)}.feedback.bad{color:var(--red)}
+  .memory{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:620px;margin:10px auto}
+  .mcard{aspect-ratio:1/1;border-radius:18px;font-size:3.4rem;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#d32f2f,#b71c1c);border:4px solid var(--gold);cursor:pointer;position:relative;padding:0}
+  .mcard::after{content:"";position:absolute;left:46%;top:0;bottom:0;width:8%;background:var(--gold)}
+  .mcard::before{content:"";position:absolute;top:46%;left:0;right:0;height:8%;background:var(--gold)}
+  .mcard.up{background:#fff;border-color:#90caf9}.mcard.up::after,.mcard.up::before{display:none}
+  .mcard.done{background:#e8f5e9;border-color:var(--green)}
+  .mcard .lbl{position:absolute;bottom:4px;font-size:.85rem;color:#333;font-weight:bold}
+  .diploma{text-align:center;border:10px double var(--gold);border-radius:24px;padding:24px;background:#fffdf5}
+  .diploma .score{font-size:3rem;color:var(--red);font-weight:bold}
+  .stars{font-size:2.6rem}
+  label{font-size:1.15rem}
+  input[type=text]{font-size:1.3rem;padding:10px;border-radius:12px;border:3px solid #90a4ae;width:240px;text-align:center}
+  .choice{background:#fff;border:3px solid var(--blue);color:var(--blue);font-weight:bold}
+  .choice.sel{background:var(--blue);color:#fff}
+  @media(max-width:600px){.pic{font-size:3.4rem;min-height:100px}.big{font-size:4.5rem}.mcard{font-size:2.4rem}.prompt{font-size:1.35rem}}
+  @media print{body{background:#fff}.noprint{display:none}h1,.bar{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎅 St. Nicholas &amp; the Ocean Rescue 🐬</h1>
+  <p class="sub">Help St. Nicholas save the Christmas presents!</p>
+  <div class="bar" id="bar" style="display:none">
+    <div id="progress">Task 1 / 10</div>
+    <div class="gifts" id="gifts"></div>
+    <div id="score">⭐ 0</div>
+  </div>
+  <div class="card" id="app"></div>
+</div>
+
+<script>
+// ---------- DATA ----------
+const ITEMS = [
+ {w:"St. Nicholas",e:"🎅",cz:"Mikuláš",art:"",grp:"xmas",swim:false},
+ {w:"angel",e:"👼",cz:"anděl",art:"an",grp:"xmas",swim:false},
+ {w:"devil",e:"😈",cz:"čert",art:"a",grp:"xmas",swim:false},
+ {w:"present",e:"🎁",cz:"dárek",art:"a",grp:"xmas",swim:false,pl:"presents"},
+ {w:"bell",e:"🔔",cz:"zvonek",art:"a",grp:"xmas",swim:false,pl:"bells"},
+ {w:"star",e:"⭐",cz:"hvězda",art:"a",grp:"xmas",swim:false,pl:"stars"},
+ {w:"candle",e:"🕯️",cz:"svíčka",art:"a",grp:"xmas",swim:false,pl:"candles"},
+ {w:"Christmas tree",e:"🎄",cz:"vánoční stromeček",art:"a",grp:"xmas",swim:false,pl:"Christmas trees"},
+ {w:"snowman",e:"⛄",cz:"sněhulák",art:"a",grp:"xmas",swim:false,pl:"snowmen"},
+ {w:"sweet",e:"🍬",cz:"bonbon",art:"a",grp:"xmas",swim:false,pl:"sweets"},
+ {w:"apple",e:"🍎",cz:"jablko",art:"an",grp:"xmas",swim:false,pl:"apples"},
+ {w:"sock",e:"🧦",cz:"ponožka",art:"a",grp:"xmas",swim:false,pl:"socks"},
+ {w:"reindeer",e:"🦌",cz:"sob",art:"a",grp:"xmas",swim:true},
+ {w:"cookie",e:"🍪",cz:"sušenka",art:"a",grp:"xmas",swim:false,pl:"cookies"},
+ {w:"dolphin",e:"🐬",cz:"delfín",art:"a",grp:"sea",swim:true,pl:"dolphins"},
+ {w:"shark",e:"🦈",cz:"žralok",art:"a",grp:"sea",swim:true,pl:"sharks"},
+ {w:"turtle",e:"🐢",cz:"želva",art:"a",grp:"sea",swim:true,pl:"turtles"},
+ {w:"seal",e:"🦭",cz:"tuleň",art:"a",grp:"sea",swim:true,pl:"seals"},
+ {w:"octopus",e:"🐙",cz:"chobotnice",art:"an",grp:"sea",swim:true},
+ {w:"whale",e:"🐋",cz:"velryba",art:"a",grp:"sea",swim:true,pl:"whales"},
+ {w:"fish",e:"🐟",cz:"ryba",art:"a",grp:"sea",swim:true},
+ {w:"crab",e:"🦀",cz:"krab",art:"a",grp:"sea",swim:true,pl:"crabs"},
+ {w:"penguin",e:"🐧",cz:"tučňák",art:"a",grp:"sea",swim:true,pl:"penguins"},
+ {w:"shell",e:"🐚",cz:"mušle",art:"a",grp:"sea",swim:false,pl:"shells"}
+];
+const PRAISE=["Great job! 🎉","Well done! ⭐","Super! 🎅","Fantastic! 🐬","You are a star! 🌟","Brilliant! 🎁"];
+const TRY_AGAIN="Try again! 💪 (Zkus to ještě jednou)";
+
+// ---------- HELPERS ----------
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const withArt=it=>it.art?it.art+" "+it.w:it.w;
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function speakBtn(t){return `<div class="row noprint"><button class="speak" onclick='say(${JSON.stringify(t)})'>🔊 Listen</button></div>`}
+
+// ---------- STATE ----------
+let S={};
+function resetState(n,name){S={name:name||"Markétka",n:n,i:0,quiz:0,mem:0,tasks:[],tries:0,giftsOpen:0}}
+
+// ---------- TASK GENERATORS ----------
+function tFind(){const it=rnd(ITEMS);const others=pick(ITEMS.filter(x=>x!==it),3);return{type:"find",it,opts:shuffle([it,...others])}}
+function tGroup(){const sea=Math.random()<.5;const it=rnd(ITEMS.filter(x=>x.grp===(sea?"sea":"xmas")&&x.w!=="reindeer"));const others=pick(ITEMS.filter(x=>x.grp!==it.grp&&x.w!=="reindeer"),3);return{type:"group",it,sea,opts:shuffle([it,...others])}}
+function tDevil(){const plural=Math.random()<.4;const pool=plural?ITEMS.filter(x=>x.pl):ITEMS.filter(x=>x.art);const shown=rnd(pool);const truth=Math.random()<.5;const asked=truth?shown:rnd(pool.filter(x=>x!==shown));
+ const q=plural?`Are they ${asked.pl}?`:`Is it ${withArt(asked)}?`;
+ const ans=plural?["Yes, they are.","No, they aren't."]:["Yes, it is.","No, it isn't."];
+ return{type:"devil",shown,plural,q,ans,correct:truth?0:1}}
+function tSwim(){const it=rnd(ITEMS.filter(x=>x.w!=="reindeer"&&x.w!=="St. Nicholas"));return{type:"swim",it,q:`Can ${it.art?"the "+it.w:it.w} swim?`,ans:["Yes, it can.","No, it can't."],correct:it.swim?0:1}}
+function tSentence(){const kind=rnd(["this","these","can","cant"]);let it,words,cls;
+ if(kind==="these"){it=rnd(ITEMS.filter(x=>x.pl));words=["These","are",...it.pl.split(" ")];cls=["w-this","w-verb"]}
+ else if(kind==="can"){it=rnd(ITEMS.filter(x=>x.grp==="sea"&&x.swim));words=["It","can","swim"];cls=["w-this","w-verb"]}
+ else if(kind==="cant"){it=rnd(ITEMS.filter(x=>!x.swim&&x.art&&x.w!=="angel"));words=["It","can't","swim"];cls=["w-this","w-verb"]}
+ else{it=rnd(ITEMS.filter(x=>x.art));words=["This","is",it.art,...it.w.split(" ")];cls=["w-this","w-verb"]}
+ return{type:"sentence",kind,it,words,cls}}
+function tWhat(){const it=rnd(ITEMS.filter(x=>x.art));const wrong=pick(ITEMS.filter(x=>x!==it&&x.art),2);const opts=shuffle([it,...wrong]).map(x=>`This is ${withArt(x)}.`);return{type:"what",it,opts,correctText:`This is ${withArt(it)}.`}}
+const GENS=[tFind,tFind,tDevil,tDevil,tSentence,tSentence,tSwim,tGroup,tWhat];
+
+function buildTasks(n){let list=[];let last="";while(list.length<n){const t=rnd(GENS)();if(t.type===last&&Math.random()<.7)continue;last=t.type;list.push(t)}return list}
+
+// ---------- UI ----------
+function updateBar(){$("#bar").style.display="flex";$("#progress").textContent=`Task ${Math.min(S.i+1,S.n)} / ${S.n}`;$("#score").textContent=`⭐ ${S.quiz+S.mem}`;
+ const should=Math.floor(S.i/S.n*5);let html="";for(let k=0;k<5;k++)html+=`<span class="${k<should?"open":""}" title="present">${k<should?rnd(["🧸","🍫","🎀","🪀","🍭","📚","🎨"]):"🎁"}</span>`;
+ if(should!==S.giftsOpen||!$("#gifts").innerHTML){S.giftsOpenHtml=html;S.giftsOpen=should;$("#gifts").innerHTML=html}}
+
+function home(){speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel();$("#bar").style.display="none";
+ $("#app").innerHTML=`<h2>Hello! 👋</h2>
+ <div class="big">🎅😈👼</div>
+ <p class="hint">St. Nicholas lost his presents in the ocean. Help him find them!<br>(Mikuláš ztratil dárky v moři. Pomoz mu je najít!)</p>
+ <div class="row"><label>Your name: <input type="text" id="nm" value="${S.name||"Markétka"}"></label></div>
+ <p class="hint"><b>How many tasks?</b> (Kolik úkolů?)</p>
+ <div class="row" id="len">
+  <button class="choice" data-n="10">10 – quick</button><button class="choice sel" data-n="15">15 – normal</button><button class="choice" data-n="20">20 – long</button></div>
+ <div class="row"><button class="btn" onclick="startGame(true)">▶ Start the game + Gift Memory</button></div>
+ <div class="row"><button class="btn blue" onclick="startGame(false)">🎯 Only tasks</button><button class="btn green" onclick="startMemoryOnly()">🎁 Only Gift Memory (pexeso)</button></div>
+ <p class="hint">No writing, no timer. Just click! 😊</p>`;
+ document.querySelectorAll("#len .choice").forEach(b=>b.onclick=()=>{document.querySelectorAll("#len .choice").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")})}
+function chosenLen(){const s=document.querySelector("#len .sel");return s?+s.dataset.n:15}
+function startGame(withMem){const name=$("#nm").value.trim();resetState(chosenLen(),name);S.withMem=withMem;S.tasks=buildTasks(S.n);S.giftsOpen=-1;showTask()}
+function startMemoryOnly(){const name=$("#nm").value.trim();resetState(0,name);S.withMem=true;S.memOnly=true;memory()}
+
+function award(ok){if(ok){const p=S.tries===0?10:5;S.quiz+=p;return p}return 0}
+function next(){S.i++;S.tries=0;if(S.i>=S.n){updateBar();if(S.withMem)memoryIntro();else diploma();}else showTask()}
+function fb(ok,extra){const f=$("#fb");f.className="feedback "+(ok?"ok":"bad");f.innerHTML=ok?rnd(PRAISE)+(extra?"<br>"+extra:""):TRY_AGAIN}
+function nextBtn(){ $("#nx").innerHTML=`<button class="btn green" onclick="next()">Next ➜</button>` }
+
+function showTask(){updateBar();const t=S.tasks[S.i];const A=$("#app");
+ if(t.type==="find"){const q=`Find ${withArt(t.it)}.`;
+  A.innerHTML=`<h2>🔎 Find the picture</h2><div class="prompt">${q}</div><div class="hint">(Najdi správný obrázek)</div>${speakBtn(q)}
+  <div class="pics">${t.opts.map((o,k)=>`<button class="pic" data-k="${k}">${o.e}</button>`).join("")}</div><div class="feedback" id="fb"></div><div class="row" id="nx"></div>`;
+  say(q);
+  A.querySelectorAll(".pic").forEach(b=>b.onclick=()=>{if(b.disabled)return;const o=t.opts[+b.dataset.k];
+   if(o===t.it){b.classList.add("ok");const p=award(true);fb(true,`${t.it.e} ${withArt(t.it)} = ${t.it.cz} (+${p})`);A.querySelectorAll(".pic").forEach(x=>x.disabled=true);nextBtn();updateBar()}
+   else{b.classList.add("bad");b.disabled=true;b.innerHTML+=`<small>${o.w}</small>`;S.tries++;fb(false)}})}
+ else if(t.type==="group"){const q=t.sea?"Which one lives in the sea?":"Which one is for Christmas?";
+  A.innerHTML=`<h2>${t.sea?"🌊 Ocean or Christmas?":"🎄 Ocean or Christmas?"}</h2><div class="prompt">${q}</div><div class="hint">${t.sea?"(Co žije v moři?)":"(Co patří k Vánocům?)"}</div>${speakBtn(q)}
+  <div class="pics">${t.opts.map((o,k)=>`<button class="pic" data-k="${k}">${o.e}</button>`).join("")}</div><div class="feedback" id="fb"></div><div class="row" id="nx"></div>`;
+  say(q);
+  A.querySelectorAll(".pic").forEach(b=>b.onclick=()=>{if(b.disabled)return;const o=t.opts[+b.dataset.k];
+   if(o===t.it){b.classList.add("ok");const p=award(true);fb(true,`It's ${withArt(t.it)}! (+${p})`);A.querySelectorAll(".pic").forEach(x=>x.disabled=true);nextBtn();updateBar()}
+   else{b.classList.add("bad");b.disabled=true;b.innerHTML+=`<small>${o.w}</small>`;S.tries++;fb(false)}})}
+ else if(t.type==="devil"||t.type==="swim"||t.type==="what"){
+  let title,pic,q,ans,correct,hint;
+  if(t.type==="devil"){title="😈 The Devil's Silly Question";pic=t.plural?(t.shown.e+t.shown.e+t.shown.e):t.shown.e;q=t.q;ans=t.ans;correct=t.correct;hint="(Čert se ptá – je to pravda?)"}
+  else if(t.type==="swim"){title="🐬 Can it swim?";pic=t.it.e;q=t.q;ans=t.ans;correct=t.correct;hint="(Umí to plavat?)"}
+  else{title="👼 What is it?";pic=t.it.e;q="What is it?";ans=t.opts;correct=t.opts.indexOf(t.correctText);hint="(Co to je? Vyber správnou větu.)"}
+  A.innerHTML=`<h2>${title}</h2><div class="big">${pic}</div><div class="prompt">${q}</div><div class="hint">${hint}</div>${speakBtn(q)}
+  <div class="row answers">${ans.map((a,k)=>`<button data-k="${k}">${a}</button>`).join("")}</div><div class="feedback" id="fb"></div><div class="row" id="nx"></div>`;
+  say(q);
+  A.querySelectorAll(".answers button").forEach(b=>b.onclick=()=>{if(b.disabled)return;const k=+b.dataset.k;
+   if(k===correct){b.classList.add("ok");const p=award(true);say(ans[k]);fb(true,`(+${p})`);A.querySelectorAll(".answers button").forEach(x=>x.disabled=true);nextBtn();updateBar()}
+   else{b.classList.add("bad");b.disabled=true;S.tries++;fb(false)}})}
+ else if(t.type==="sentence"){const target=t.words.join(" ");let placed=[];const bank=shuffle(t.words.map((w,k)=>({w,k})));
+  const cl=k=>k===0?"w-this":k===1?"w-verb":"w-rest";
+  const pic=t.kind==="these"?t.it.e+t.it.e+t.it.e:t.it.e;
+  A.innerHTML=`<h2>🧩 Build the sentence</h2><div class="big">${pic}</div><div class="hint">Click the words in the right order. (Klikej na slova ve správném pořadí.)</div>
+  <div class="slot" id="slot"></div><div class="row" id="bank"></div>
+  <div class="row noprint"><button class="btn grey" id="undo">↩ Back</button><button class="speak" onclick='say(${JSON.stringify(target)})'>🔊 Help (nápověda)</button></div>
+  <div class="feedback" id="fb"></div><div class="row" id="nx"></div>`;
+  function draw(){$("#slot").innerHTML=placed.map(p=>`<span class="word ${cl(p.k)}" style="display:inline-block">${p.w}</span>`).join("")||'<span style="color:#90a4ae">…</span>';
+   $("#bank").innerHTML=bank.map((p,j)=>placed.includes(p)?"":`<button class="word ${cl(p.k)}" data-j="${j}">${p.w}</button>`).join("");
+   document.querySelectorAll("#bank button").forEach(b=>b.onclick=()=>{placed.push(bank[+b.dataset.j]);draw();if(placed.length===t.words.length)check()})}
+  function check(){const got=placed.map(p=>p.w).join(" ");
+   if(got===target){const p=award(true);say(target);fb(true,`${target}. (+${p})`);$("#bank").innerHTML="";$("#undo").disabled=true;nextBtn();updateBar()}
+   else{S.tries++;fb(false);setTimeout(()=>{placed=[];draw()},900)}}
+  $("#undo").onclick=()=>{placed.pop();draw()};draw()}
+}
+
+// ---------- GIFT MEMORY (PEXESO) ----------
+function memoryIntro(){$("#bar").style.display="flex";$("#progress").textContent="🎁 Gift Memory";$("#score").textContent=`⭐ ${S.quiz+S.mem}`;
+ $("#gifts").innerHTML="🧸🍫🎀🍭🎨";
+ $("#app").innerHTML=`<h2>🎉 All presents are saved!</h2><div class="big">🎁🎁🎁</div>
+ <p class="prompt">Now play Gift Memory!</p><p class="hint">Open two presents. Find the same pictures. (Otevři dva dárky a najdi stejné dvojice.)<br>Every pair = ⭐ 10 points.</p>
+ <div class="row"><button class="btn" onclick="memory()">🎁 Play Gift Memory</button><button class="btn grey" onclick="diploma()">Skip ➜ Diploma</button></div>`}
+function memory(){S.mem=0;const pairs=pick(ITEMS,6);const deck=shuffle([...pairs,...pairs]).map((it,k)=>({it,k,up:false,done:false}));let open=[],lock=false,found=0,moves=0;
+ $("#bar").style.display="flex";$("#progress").textContent="🎁 Gift Memory";$("#gifts").innerHTML="";
+ $("#app").innerHTML=`<h2>🎁 Gift Memory</h2><p class="hint">Find 6 pairs. Say the word in English! (Najdi 6 dvojic a řekni slovo anglicky.)</p>
+ <div class="memory" id="mem"></div><div class="feedback" id="fb"></div><div class="row" id="nx"></div>`;
+ function draw(){$("#mem").innerHTML=deck.map((c,j)=>`<button class="mcard ${c.up||c.done?"up":""} ${c.done?"done":""}" data-j="${j}">${c.up||c.done?c.it.e+(c.done?`<span class="lbl">${c.it.w}</span>`:""):""}</button>`).join("");
+  document.querySelectorAll(".mcard").forEach(b=>b.onclick=()=>flip(+b.dataset.j));$("#score").textContent=`⭐ ${S.quiz+S.mem}`}
+ function flip(j){const c=deck[j];if(lock||c.up||c.done)return;c.up=true;open.push(c);draw();
+  if(open.length===2){moves++;lock=true;const[a,b]=open;
+   if(a.it===b.it){setTimeout(()=>{a.done=b.done=true;a.up=b.up=false;open=[];lock=false;found++;S.mem+=10;say(withArt(a.it));
+     const f=$("#fb");f.className="feedback ok";f.innerHTML=`${a.it.e} ${withArt(a.it)} = ${a.it.cz} ⭐ +10`;draw();
+     if(found===6){f.innerHTML=`🎉 You found all pairs! (${moves} tries)`;$("#nx").innerHTML=`<button class="btn green" onclick="diploma()">🏆 My diploma</button><button class="btn blue" onclick="memory()">🔁 Play again</button>`}},500)}
+   else{setTimeout(()=>{a.up=b.up=false;open=[];lock=false;draw()},1100)}}}
+ draw()}
+
+// ---------- DIPLOMA ----------
+function diploma(){const max=S.n*10+(S.withMem?60:0);const total=S.quiz+S.mem;const pct=max?total/max:1;
+ const stars=pct>=.9?5:pct>=.75?4:pct>=.55?3:pct>=.35?2:1;
+ $("#bar").style.display="none";say(`Well done, ${S.name}!`);
+ $("#app").innerHTML=`<div class="diploma"><div class="big">🏆</div><h2>DIPLOMA</h2>
+ <p class="prompt">${S.name}</p><p class="hint">helped St. Nicholas save the Christmas presents!<br>(pomohla Mikulášovi zachránit vánoční dárky!)</p>
+ <div class="score">${total} / ${max}</div><div class="stars">${"⭐".repeat(stars)}${"☆".repeat(5-stars)}</div>
+ ${S.n?`<p>🎯 Tasks: ${S.quiz} / ${S.n*10}</p>`:""}${S.withMem?`<p>🎁 Gift Memory: ${S.mem} / 60</p>`:""}
+ <p class="prompt">🎅 Merry Christmas! 🎄</p><p class="hint">${new Date().toLocaleDateString("cs-CZ")}</p></div>
+ <div class="row noprint"><button class="btn" onclick="home()">🔁 New game</button><button class="btn blue" onclick="window.print()">🖨️ Print the diploma</button></div>`}
+
+S.name="Markétka";home();
+</script>
+</body>
+</html>
